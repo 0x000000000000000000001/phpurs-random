@@ -1,8 +1,7 @@
 <?php
+declare(strict_types=1);
 
-$random = function () {
-    return \mt_rand() / \mt_getrandmax();
-};
-
-$exports['random'] = $random;
-return $exports;
+function random(): float
+{
+    return \mt_rand() / (\mt_getrandmax() + 1.0);
+}
